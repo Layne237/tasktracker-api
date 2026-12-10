@@ -76,3 +76,13 @@ Coursework. Not for production use.
 | POST | `/tasks` | create a task (`{"title": "..."}`) |
 | PATCH | `/tasks/<id>/complete` | mark a task as done |
 | DELETE | `/tasks/<id>` | delete a task (204, or 404) |
+
+## API
+
+| Method | Path | Description |
+| --- | --- | --- |
+| GET | `/health` | status and version |
+| GET | `/tasks` | list tasks (`?done=true` or `?done=false`) |
+| POST | `/tasks` | create a task |
+| PATCH | `/tasks/<id>/complete` | mark a task as done |
+| DELETE | `/tasks/<id>` | delete a task (204, or 404) |
