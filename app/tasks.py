@@ -38,8 +38,8 @@ def complete_task(task_id: int):
     return jsonify(task)
 
 
-# TODO 2 (Task 5, story #1, partner A): DELETE /tasks/<id>
-#   * the task exists  -> remove it and answer 204 with an empty body
-#   * it does not      -> abort(404, description=f"task {task_id} not found")
-# Use @bp.delete("/<int:task_id>"). The acceptance tests are in
-# tests/test_delete.py; make them pass.
+@bp.delete("/<int:task_id>")
+def delete_task(task_id: int):
+    if _tasks.pop(task_id, None) is None:
+        abort(404, description=f"task {task_id} not found")
+    return "", 204
