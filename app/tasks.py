@@ -11,13 +11,14 @@ _ids = count(1)
 
 @bp.get("")
 def list_tasks():
-    # TODO 1 (Task 5, story #2, partner B): support ?done=true and ?done=false.
-    #   * no "done" query parameter  -> return every task, as today
-    #   * done=true  -> only the tasks whose "done" is True
-    #   * done=false -> only the tasks whose "done" is False
-    #   * any other value -> abort(400, description="done must be 'true' or 'false'")
-    # The acceptance tests are in tests/test_filter.py; make them pass.
-    return jsonify(list(_tasks.values()))
+    tasks = list(_tasks.values())
+    done = request.args.get("done")
+    if done is not None:
+        if done not in ("true", "false"):
+            abort(400, description="done must be 'true' or 'false'")
+        wanted = done == "true"
+        tasks = [t for t in tasks if t["done"] is wanted]
+    return jsonify(tasks)
 
 
 @bp.post("")
