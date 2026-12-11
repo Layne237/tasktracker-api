@@ -1,13 +1,5 @@
 """Acceptance tests for story #1 - delete a task."""
 
-import pytest
-
-from app import create_app
-
-
-@pytest.fixture
-def client():
-    return create_app({"TESTING": True}).test_client()
 
 
 def test_delete_existing_task_returns_204(client):
