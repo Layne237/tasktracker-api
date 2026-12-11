@@ -14,3 +14,6 @@ def create_app(config: dict | None = None) -> Flask:
         return {"status": "ok", "version": app.config.get("VERSION", "0.1.0")}
 
     return app
+
+
+__version__ = "0.2.0"
