@@ -13,3 +13,4 @@ venv/
 coverage.xml
 .env
 .env.*
+htmlcov/
