@@ -4,10 +4,17 @@ from itertools import count
 
 from flask import Blueprint, abort, jsonify, request
 
+from app.services import ValidationError, validate_title
+
 bp = Blueprint("tasks", __name__, url_prefix="/tasks")
 _tasks: dict[int, dict] = {}
 _ids = count(1)
 
+def reset_store() -> None:
+    """Empty the store and restart ids (used by the test suite)."""
+    global _ids
+    _tasks.clear()
+    _ids = count(1)
 
 @bp.get("")
 def list_tasks():
@@ -24,9 +31,10 @@ def list_tasks():
 @bp.post("")
 def create_task():
     payload = request.get_json(silent=True) or {}
-    title = str(payload.get("title", "")).strip()
-    if not title:
-        abort(400, description="title is required")
+    try:
+        title = validate_title(payload.get("title"))
+    except ValidationError as exc:
+        abort(400, description=str(exc))
     task = {"id": next(_ids), "title": title, "done": False}
     _tasks[task["id"]] = task
     return jsonify(task), 201
