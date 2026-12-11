@@ -53,9 +53,12 @@ def delete_task(task_id: int):
         abort(404, description=f"task {task_id} not found")
     return "", 204
 
-@bp.get("/<int:task_id>")
-def get_task(task_id: int):
+def _get_task_or_404(task_id: int) -> dict:
     task = _tasks.get(task_id)
     if task is None:
         abort(404, description=f"task {task_id} not found")
-    return jsonify(task)
+    return task
+
+@bp.get("/<int:task_id>")
+def get_task(task_id: int):
+    return jsonify(_get_task_or_404(task_id))
