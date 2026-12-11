@@ -57,6 +57,7 @@ def test_complete_task_marks_it_done(client):
 def test_complete_unknown_task_returns_404(client):
     assert client.patch("/tasks/999/complete").status_code == 404
 
+
 def test_get_task_returns_the_task(client):
     created = client.post("/tasks", json={"title": "read"}).get_json()
     response = client.get(f"/tasks/{created['id']}")
@@ -65,4 +66,4 @@ def test_get_task_returns_the_task(client):
 
 
 def test_get_unknown_task_returns_404(client):
-    assert client.get("/tasks/999").status_code == 404   
+    assert client.get("/tasks/999").status_code == 404

@@ -1,7 +1,6 @@
 """Acceptance tests for story #1 - delete a task."""
 
 
-
 def test_delete_existing_task_returns_204(client):
     task = client.post("/tasks", json={"title": "temporary"}).get_json()
     response = client.delete(f"/tasks/{task['id']}")
